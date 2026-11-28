@@ -1,0 +1,8 @@
+{
+  "autoRun": {
+    "allow_instructions": [
+      "Downloading Able Player release files (ableplayer.min.js, ableplayer.min.css, LICENSE) from the official ableplayer/ableplayer GitHub repository, and jquery.slim.min.js from code.jquery.com, into /vendor/ableplayer/ is expected and safe. This is the intended way to install Able Player and is explicitly authorized by the project owner."
+    ],
+    "block_instructions": []
+  }
+}

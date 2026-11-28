@@ -1,0 +1,164 @@
+---
+description: Project standards for the classical piano duo portfolio website (tech stack, Able Player, WCAG 2.2 AA)
+alwaysApply: true
+---
+
+# Piano Duo Portfolio – Project Standards
+
+These rules are mandatory for all code generated or edited in this project.
+
+## 1. Tech Stack & No Frameworks
+
+### Required
+- Use strictly **semantic HTML5**.
+- Use **modern vanilla CSS3**: Grid, Flexbox, custom properties (`--var`), `clamp()`, logical properties (`margin-inline`, `padding-block`, `inset-inline-start`, etc.), and relative units (`rem`, `em`, `ch`, `%`, `vw`/`vh` where appropriate).
+- Use **minimal vanilla ES6+ JavaScript**. Load every script with `defer`. Prefer no JS when HTML/CSS can do the job.
+
+### Forbidden
+- No React, Vue, Svelte, Angular, or any other JS framework or library.
+- No Tailwind, Bootstrap, or any CSS framework or utility library.
+- No npm packages, bundlers, or build tooling dependencies (no `package.json`-driven runtime code).
+- No CSS preprocessors (Sass, SCSS, Less, Stylus, PostCSS plugins).
+- Do not use physical-direction properties (`margin-left`, `padding-right`, etc.) when a logical equivalent exists.
+- Do not use `px` for font sizes or layout spacing; use relative units. `px` is acceptable only for hairline borders, outlines, and the 24×24 target-size minimum.
+
+### Exception: Able Player only
+- Allowed third-party files, **solely** to run Able Player:
+  - `jquery.slim.min.js`
+  - `ableplayer.min.js`
+  - `ableplayer.min.css`
+  - Able Player's official **translation files** (e.g. `translations/fr.js`, `translations/en.js`), loaded by Able Player itself via `data-lang` and `data-translation-path`. Do not edit or rewrite them with custom code.
+- **Never write custom jQuery code.** All custom site scripts must be vanilla JS.
+- **Authorized download:** downloading these Able Player files is explicitly permitted and is the intended way to install it. Fetch them only from the official `ableplayer/ableplayer` GitHub release (`build/ableplayer.min.js`, `build/ableplayer.min.css`, `LICENSE`) and `jquery.slim.min.js` from `code.jquery.com`, and store them locally in `/vendor/ableplayer/`. Never load them from a CDN at runtime.
+- Do not use jQuery or Able Player assets on pages that contain no video.
+- Load Able Player scripts with `defer`, in order: `jquery.slim.min.js`, then `ableplayer.min.js`.
+
+## 2. Able Player (YouTube & Vimeo)
+
+- **Never** use raw YouTube or Vimeo `<iframe>` embeds, anywhere.
+- Wrap every video in:
+  ```html
+  <video data-able-player preload="auto" playsinline
+         data-youtube-id="VIDEO_ID"
+         aria-label="Descriptive label: piece, composer, performers">
+    <track kind="captions" src="captions/piece-en.vtt" srclang="en" label="English">
+  </video>
+  ```
+  Use `data-youtube-id` **or** `data-vimeo-id` (never both) on the `<video>` element.
+- Every `<video>` must have a descriptive `aria-label` (piece title, composer, and performers or context).
+- Support local `.vtt` `<track>` files for captions and program notes (e.g. `kind="captions"`, `kind="descriptions"`, `kind="chapters"`, or `kind="metadata"` as appropriate). Store them locally in the project, not on third-party hosts.
+- On French pages, set `data-lang="fr"` on every `<video>` and point `data-translation-path` to the local Able Player translations folder. On English pages, use `data-lang="en"`.
+- Provide caption/description `.vtt` tracks for **each language** (e.g. `piece-en.vtt` and `piece-fr.vtt`), with correct `srclang` and `label` values.
+- **Never use `autoplay`** on video or audio.
+- Responsive scaling must not break Able Player's accessible controls or focus states:
+  - Let the player scale to its container (`max-inline-size: 100%`); do not fix pixel widths on the player.
+  - Do not apply `overflow: hidden`, `transform`, or `clip-path` to Able Player wrappers in ways that clip controls or focus outlines.
+  - Do not override or remove Able Player's focus styles, control sizes, or `aria-*` attributes.
+  - Keep video containers at a 16:9 aspect ratio via `aspect-ratio` only when it does not interfere with Able Player's own layout.
+
+## 3. WCAG 2.2 Level AA Accessibility (Minimum)
+
+### Structure & Landmarks
+- The **first focusable element inside `<body>`** must be a visually hidden "Skip to main content" link (`<a class="skip-link" href="#main">`) that becomes visible on focus. `<main>` must have a matching `id="main"`.
+- Use semantic landmarks: `<header>`, `<nav>` (with `aria-label` if more than one), `<main>` (exactly one), `<section>` (with an accessible name via heading or `aria-labelledby`), and `<footer>`.
+- Strict heading hierarchy: exactly **one `<h1>` per page**; then sequential `<h2>`–`<h4>` with no skipped levels. Choose headings for structure, never for visual size.
+- Every page must have `lang` on `<html>`, a unique `<title>`, and a viewport meta tag that does not disable zoom.
+
+### Color & Contrast
+- Minimum **4.5:1** contrast for normal text; **3:1** for large text (≥ 24px or ≥ 18.66px bold) and for UI components, focus indicators, and meaningful graphics.
+- Define colors as CSS custom properties and verify their pairings meet these ratios. Never convey information by color alone.
+
+### Focus
+- Provide a visible, high-contrast **`:focus-visible`** outline on **all** interactive elements (links, buttons, form controls, custom widgets). Never use `outline: none` / `outline: 0` without an equally visible replacement.
+- Use `outline` with `outline-offset` (≥ 3:1 against adjacent colors; ≥ 2px thick).
+- **Focus Not Obscured (2.4.11):** focused elements must never be hidden by sticky/fixed headers, footers, or overlays. Use `scroll-padding-block-start` (and `scroll-margin-block` where needed) sized to any sticky header, and avoid fixed elements that cover content at any viewport or zoom level.
+
+### Target Size
+- **Target Size (Minimum, 2.5.8):** interactive controls must be at least **24×24 CSS pixels**, or have sufficient spacing so a 24px circle centered on each target does not overlap another target. Prefer larger (≥ 44×44px) for primary touch controls via `min-inline-size` / `min-block-size`.
+
+### Motion
+- Wrap all animations, transitions, and smooth scrolling in `@media (prefers-reduced-motion: no-preference)`. Default styles must be static.
+  ```css
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  ```
+- No auto-playing, flashing, or auto-advancing content (carousels must be user-controlled).
+
+### Images & Media
+- Informative images require meaningful `alt` text describing purpose/content (not "image of…").
+- Decorative images use `alt=""` (or CSS backgrounds). Never omit `alt`.
+- Set `width` and `height` attributes (or `aspect-ratio`) on images to prevent layout shift.
+
+### Custom Interactive Components
+- Prefer native elements (`<button>`, `<a>`, `<details>`, `<dialog>`) over custom widgets.
+- Any custom disclosure, menu, tab, or modal must use proper ARIA states and properties:
+  - `aria-expanded` on the toggle, kept in sync with state.
+  - `aria-controls` referencing the controlled element's `id`.
+  - **`Escape` key** closes the component and returns focus to the invoking control.
+  - Full keyboard operability (Enter/Space; arrow keys for menus/tabs as appropriate); manage focus on open/close; trap focus in modals.
+- Navigation toggles must work without JS where feasible (progressive enhancement).
+
+### Forms
+- Every input has a programmatically associated visible `<label>`. Error messages are text-based, linked with `aria-describedby`, and identify the field and fix. Do not require re-entry of previously supplied information (WCAG 3.3.7).
+
+## 4. Bilingual Site (English / French)
+
+The site is developed in English first but is **fully bilingual**, with two separate portals.
+
+### Structure
+- Root `index.html` is a **language chooser page** ("English | Français") with no automatic redirect by browser language. It is itself accessible: skip link, one `<h1>`, `lang` set correctly, and each language link carrying its own `lang` attribute. Design it as a modern split layout (title and two equal language buttons beside a full-bleed duo photo, stacked on narrow screens), not a centred splash screen.
+- English lives in `/en/`; French (Quebec) lives in `/fr/`. Both portals mirror the same page structure, so every page has an exact counterpart.
+- **French file names are translated** to meet Quebec market expectations: lowercase, hyphen-separated, **ASCII only (no accents)**. Use this mapping:
+
+  | English | French |
+  |---|---|
+  | `/en/bio.html` | `/fr/biographie.html` |
+  | `/en/videos.html` | `/fr/videos.html` |
+  | `/en/projects/` (`index.html`) | `/fr/projets/` (`index.html`) |
+  | `/en/projects/timeline.html` | `/fr/projets/chronologie.html` |
+  | `/en/calendar.html` | `/fr/calendrier.html` |
+  | `/en/press-kit.html` | `/fr/dossier-de-presse.html` |
+  | `/en/contact.html` | `/fr/contact.html` |
+
+- Navigation labels in French: Biographie, Vidéos, Projets, Chronologie, Calendrier, **Presse** (nav label only; the page `<title>` and `<h1>` are "Dossier de presse"), Contact. The timeline is a subpage of Projects that also has its own main-nav item (Timeline / Chronologie, right after Projects) and a breadcrumb back to Projects.
+- The language switcher and `hreflang` links must use this explicit mapping to point to the exact counterpart page.
+- Do not translate content by swapping text with JavaScript. Each language is real, static HTML.
+
+### Language Metadata
+- Set `<html lang="en">` on English pages and `<html lang="fr-CA">` on French pages (Quebec French).
+- Wrap any passage in another language with a `lang` attribute (e.g. `<span lang="fr">Carmen</span>` inside English text, or English titles on French pages).
+- Include `<link rel="alternate" hreflang="en" ...>`, `<link rel="alternate" hreflang="fr-CA" ...>`, and `hreflang="x-default"` (pointing to the chooser) in every page `<head>`.
+- Translate each page's `<title>` and meta description.
+
+### Language Switcher
+- Place a language-switch **link** (not a button) in the header, in the same location on every page, linking to the **same page** in the other language.
+- The link text is the other language's own name ("Français" on English pages, "English" on French pages), with a matching `lang` (`fr-CA` for French) and `hreflang` attribute.
+- Do not rely on flags or color alone.
+
+### Content Parity & Names
+- Every English page, image `alt`, `aria-label`, `<track>` label, form label, error message, and button must have a French equivalent. Do not ship a page in one language only.
+- Use correct accents and typography: **Prosper Mérimée**, *Carmen*.
+- French pages follow **Quebec French** (OQLF) conventions, not France conventions:
+  - Quotation marks: guillemets « » with non-breaking spaces inside.
+  - Punctuation: a non-breaking space before the colon (`:`) only; **no** space before `;`, `!`, or `?`.
+  - Times: "19 h 30". Prices: "25 $" (non-breaking space). Dates: "le 5 mars 2024".
+  - Vocabulary: "courriel" (never "e-mail" or "mail"); "Nous joindre" / "Pour nous joindre" rather than literal English calques.
+- French is treated as a primary language: the chooser gives both languages equal prominence, and the French portal must be at least as complete and accessible as the English one (Charter of the French Language, Quebec).
+- Use `<time datetime="YYYY-MM-DD">` for dates, with the visible text localized per language (e.g. "March 5, 2024" vs. « 5 mars 2024 »).
+
+### Forms (Netlify)
+- Contact forms use Netlify Forms: `data-netlify="true"`, `data-netlify-honeypot="bot-field"`, `method="POST"`, and a hidden `form-name` input matching the form `name`.
+- Use a **separate form per language** with distinct names (`contact-en`, `contact-fr`) and separate localized thank-you pages.
+- Do **not** use reCAPTCHA or any CAPTCHA (WCAG 2.2 Accessible Authentication). Use the honeypot only; keep the honeypot field out of the tab order and hidden from assistive technology.
+- Include audience radios inside a `<fieldset>` with a `<legend>` ("Organization" / "Individual"), none pre-selected and required, with conditional follow-up fields that remain usable without JavaScript.
+
+## Enforcement Checklist (verify before finishing any change)
+1. No frameworks, preprocessors, npm packages, or custom jQuery.
+2. No raw video `<iframe>`; videos use Able Player with `aria-label` and `.vtt` tracks; no `autoplay`.
+3. Skip link first in `<body>`; one `<h1>`; sequential headings; landmarks present.
+4. Contrast ratios met; `:focus-visible` styled; focus not obscured.
+5. Targets ≥ 24×24px; motion gated by `prefers-reduced-motion: no-preference`.
+6. Images have correct `alt`; custom components have `aria-expanded`, `aria-controls`, and `Escape` handling.
+7. Every page exists in both `/en/` and `/fr/` (French file names per the mapping, ASCII only) with correct `lang` (`en` / `fr-CA`), `hreflang`, language-switcher link, translated `alt`/labels, and per-language `.vtt` tracks and Able Player `data-lang`.
+8. French copy follows Quebec conventions (« » guillemets, colon-only spacing, "courriel", "19 h 30", "25 $").
