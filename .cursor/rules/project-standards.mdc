@@ -121,7 +121,7 @@ The site is developed in English first but is **fully bilingual**, with two sepa
   | `/en/press-kit.html` | `/fr/dossier-de-presse.html` |
   | `/en/contact.html` | `/fr/contact.html` |
 
-- Navigation labels in French: Biographie, Vidéos, Projets, Chronologie, Calendrier, **Presse** (nav label only; the page `<title>` and `<h1>` are "Dossier de presse"), Contact. The timeline is a subpage of Projects that also has its own main-nav item (Timeline / Chronologie, right after Projects) and a breadcrumb back to Projects.
+- Navigation labels in French: Biographie, Chronologie, Vidéos, Projets, Calendrier, **Presse** (nav label only; the page `<title>` and `<h1>` are "Dossier de presse"), Contact. The timeline is a subpage of Projects that also has its own main-nav item (Timeline / Chronologie, right after Bio / Biographie) and a breadcrumb back to Projects.
 - The language switcher and `hreflang` links must use this explicit mapping to point to the exact counterpart page.
 - Do not translate content by swapping text with JavaScript. Each language is real, static HTML.
 

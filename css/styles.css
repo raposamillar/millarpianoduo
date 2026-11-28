@@ -665,6 +665,13 @@ p .text-link:not(:only-child),
   }
 }
 
+@media (min-width: 40rem) {
+  .program-grid--single {
+    grid-template-columns: minmax(0, 1fr);
+    max-inline-size: 40rem;
+  }
+}
+
 .program-card {
   display: flex;
   flex-direction: column;
@@ -1574,6 +1581,38 @@ p .text-link:not(:only-child),
 
 .photo-note {
   margin-block-start: 2rem;
+}
+
+/* ---------- Photos beside page content ---------- */
+.split--top {
+  align-items: start;
+}
+
+.band-figure img,
+.band-figure figcaption {
+  inline-size: min(100%, 22rem);
+  margin-inline: auto;
+}
+
+.band-figure img,
+.side-figure img {
+  border-radius: var(--radius);
+}
+
+.band-figure figcaption,
+.side-figure figcaption {
+  color: var(--fg-soft);
+  font-size: 0.9rem;
+}
+
+.contact-side {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.side-figure img {
+  inline-size: 100%;
+  block-size: auto;
 }
 
 /* ---------- Contact form ---------- */
