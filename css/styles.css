@@ -604,6 +604,34 @@ p .text-link:not(:only-child),
   font-size: 1.35rem;
 }
 
+/* Videos page: composer credit beneath the title */
+.video-credit {
+  margin-block: 0 1.5rem;
+  color: var(--fg-soft);
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+  font-style: italic;
+}
+
+.section h2 + .video-credit {
+  margin-block-start: -0.5rem;
+}
+
+.video-credit::before {
+  content: "";
+  display: inline-block;
+  inline-size: 2.5rem;
+  margin-inline-end: 0.75rem;
+  vertical-align: middle;
+  border-block-start: 1px solid currentColor;
+}
+
+.video-credit__name {
+  color: var(--fg);
+  font-style: normal;
+  letter-spacing: 0.03em;
+}
+
 /* Videos page: facts about each performance */
 .video-block .video-details,
 .project-facts {
@@ -762,6 +790,19 @@ p .text-link:not(:only-child),
 .event .project-facts {
   max-inline-size: none;
   margin-block-start: 0.75rem;
+}
+
+.event-details ul {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+/* Keep the link text on the same line as its category label (dt). The padding
+   still gives a comfortable target; the negative margin cancels its height. */
+.event-details .text-link {
+  min-block-size: 0;
+  padding-block: 0.25rem;
+  margin-block: -0.25rem;
 }
 
 .timeline-link {
@@ -1157,6 +1198,107 @@ p .text-link:not(:only-child),
   cursor: pointer;
 }
 
+/* ---------- Concert program pages ---------- */
+.program-note {
+  color: var(--fg-soft);
+}
+
+.program {
+  display: grid;
+  gap: 1.5rem;
+  max-inline-size: 46rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.program__item {
+  display: grid;
+  gap: 0.25rem 2rem;
+  padding-block-end: 1.25rem;
+  border-block-end: 1px solid var(--mist);
+}
+
+.program__work,
+.program__composer {
+  margin: 0;
+  font-weight: 700;
+}
+
+.program__dates {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.program__arranger {
+  display: block;
+}
+
+.program__movements {
+  margin: 0;
+  padding-inline-start: 1.5rem;
+}
+
+ul.program__movements {
+  list-style: none;
+}
+
+ol.program__movements {
+  list-style: upper-roman;
+}
+
+.program-intermission {
+  margin-block: 2rem;
+  font-style: italic;
+  text-align: center;
+}
+
+.program-roles {
+  display: grid;
+  grid-template-columns: minmax(0, max-content) minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+}
+
+.program-roles dt {
+  font-weight: 700;
+}
+
+.program-roles dd {
+  margin: 0;
+}
+
+.program-thanks,
+.program-links {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.program-links li {
+  margin-block-end: 0.5rem;
+}
+
+@media (min-width: 40rem) {
+  .program__item {
+    grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+  }
+
+  .program__work {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .program__composer {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: end;
+  }
+
+  .program__movements {
+    grid-column: 1;
+  }
+}
+
 /* ---------- Breadcrumb ---------- */
 .breadcrumb {
   margin-block-end: 1rem;
@@ -1310,6 +1452,10 @@ p .text-link:not(:only-child),
   background-color: var(--slate-deep);
   color: var(--snow);
   font-size: 0.875rem;
+}
+
+.chooser__figure figcaption a {
+  color: inherit;
 }
 
 .chooser__footer {

@@ -1,0 +1,20 @@
+---
+description: Rules for which performances appear on the Calendar pages and how event cards are structured
+globs: en/calendar.html, fr/calendrier.html
+alwaysApply: false
+---
+
+# Calendar Entries
+
+## Recent performances window
+- Keep performances from the **last 4 years** under "Recent performances" (`/fr/` : « Concerts récents »). A performance stays listed until its date is more than 4 years before today's date.
+- Performances older than 4 years are removed from the Calendar. They remain on the Timeline.
+- A performance whose date has passed moves from "Upcoming performances" to "Recent performances".
+- Order: upcoming performances earliest date first; recent performances newest first.
+- Apply every change to both `en/calendar.html` and `fr/calendrier.html` so the two stay in sync.
+
+## Event card rows
+Use these rows, in this order, and include only the ones that apply:
+Repertoire, Time, Venue (plus other rows such as Piano or Presented by), Other, Watch, More information.
+- Do not add a "Performers" row; the duo always performs.
+- "Other" lists other people on a shared program, introduced with "Also on the program:" (« Au programme également : »). Never imply that the duo played with them.
