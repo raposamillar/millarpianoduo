@@ -958,9 +958,10 @@ p .text-link:not(:only-child),
   list-style: none;
 }
 
+/* inline-block (not inline-flex) so spaces next to <i>/<span> inside the link text are preserved */
 .tl-links a {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
+  padding-block: 0.55rem;
   min-block-size: 2.75rem;
 }
 

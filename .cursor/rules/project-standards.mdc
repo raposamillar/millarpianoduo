@@ -138,7 +138,8 @@ The site is developed in English first but is **fully bilingual**, with two sepa
 
 ### Content Parity & Names
 - Every English page, image `alt`, `aria-label`, `<track>` label, form label, error message, and button must have a French equivalent. Do not ship a page in one language only.
-- Use correct accents and typography: **Prosper Mérimée**, *Carmen*.
+- Use correct accents and typography: **Prosper Mérimée**.
+- The Carmen project is always named *Prosper Mérimée’s Carmen*, entirely in italics (`<i>` or `<cite>`), in both languages and without the word "project"; do not translate it. On French pages, mark it `lang="en"`.
 - French pages follow **Quebec French** (OQLF) conventions, not France conventions:
   - Quotation marks: guillemets « » with non-breaking spaces inside.
   - Punctuation: a non-breaking space before the colon (`:`) only; **no** space before `;`, `!`, or `?`.
@@ -152,6 +153,12 @@ The site is developed in English first but is **fully bilingual**, with two sepa
 - Use a **separate form per language** with distinct names (`contact-en`, `contact-fr`) and separate localized thank-you pages.
 - Do **not** use reCAPTCHA or any CAPTCHA (WCAG 2.2 Accessible Authentication). Use the honeypot only; keep the honeypot field out of the tab order and hidden from assistive technology.
 - Include audience radios inside a `<fieldset>` with a `<legend>` ("Organization" / "Individual"), none pre-selected and required, with conditional follow-up fields that remain usable without JavaScript.
+
+## 5. Editorial Style
+
+- **English copy uses the Oxford (serial) comma** in lists of three or more items: "School, university, or conservatory"; "Brahms, Poulenc, and Fauré". Apply it to visible text, `alt`/`aria-label` text, meta descriptions, and form option values.
+- In English, capitalize the first letter after a colon when it is part of a title or subtitle: "Array Space: Rehearsal"; "Workshop: Piano duets from the 18th century onward". (Only that first letter; the rest of the subtitle stays in sentence case.) Colons in running prose, e.g. "the duo is featured on this album", stay lowercase. Apply this to visible titles and to the matching screen-reader text.
+- French copy does **not** use a comma before « et » or « ou » in a series, per OQLF convention.
 
 ## Enforcement Checklist (verify before finishing any change)
 1. No frameworks, preprocessors, npm packages, or custom jQuery.
