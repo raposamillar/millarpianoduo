@@ -1,67 +1,63 @@
-/* Millar Piano Duo – minimal vanilla JavaScript (loaded with defer).
+/* Millar Piano Duo: minimal vanilla JavaScript, written as an ES module (ES2026 syntax).
+   Module scripts are deferred and run in strict mode with their own scope.
    Progressive enhancement: the site is fully readable without this file. */
-(function () {
-  "use strict";
 
-  document.documentElement.classList.add("js");
+document.documentElement.classList.add("js");
 
-  /* ---------- Mobile navigation toggle ---------- */
-  var nav = document.getElementById("site-nav");
+/* ---------- Mobile navigation toggle ---------- */
+const initNavigation = () => {
+  const nav = document.getElementById("site-nav");
+  if (!nav) return;
 
-  if (nav) {
-    var toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "nav-toggle";
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-controls", "site-nav");
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "nav-toggle";
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-controls", "site-nav");
 
-    var icon = document.createElement("span");
-    icon.className = "nav-toggle__icon";
-    icon.setAttribute("aria-hidden", "true");
+  const icon = document.createElement("span");
+  icon.className = "nav-toggle__icon";
+  icon.setAttribute("aria-hidden", "true");
 
-    var label = document.createElement("span");
-    label.textContent = "Menu";
+  const label = document.createElement("span");
+  label.textContent = "Menu";
 
-    toggle.append(icon, label);
-    nav.before(toggle);
+  toggle.append(icon, label);
+  nav.before(toggle);
 
-    var setNavOpen = function (open) {
-      toggle.setAttribute("aria-expanded", String(open));
-      nav.classList.toggle("is-open", open);
-    };
+  const isOpen = () => toggle.getAttribute("aria-expanded") === "true";
 
-    toggle.addEventListener("click", function () {
-      setNavOpen(toggle.getAttribute("aria-expanded") !== "true");
-    });
+  const setNavOpen = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    nav.classList.toggle("is-open", open);
+  };
 
-    document.addEventListener("keydown", function (event) {
-      var isOpen = toggle.getAttribute("aria-expanded") === "true";
-      var toggleVisible = toggle.offsetParent !== null;
-      if (event.key === "Escape" && isOpen && toggleVisible) {
-        setNavOpen(false);
-        toggle.focus();
-      }
-    });
-  }
+  toggle.addEventListener("click", () => setNavOpen(!isOpen()));
 
-  /* ---------- Timeline disclosure panels ---------- */
-  var nodes = document.querySelectorAll("[data-timeline] .tl-node");
-
-  nodes.forEach(function (node) {
-    var content = node.querySelector(".tl-head-content");
-    var panel = node.querySelector(".tl-panel");
-    if (!content || !panel || !panel.id) {
-      return;
+  document.addEventListener("keydown", (event) => {
+    const toggleVisible = toggle.offsetParent !== null;
+    if (event.key === "Escape" && isOpen() && toggleVisible) {
+      setNavOpen(false);
+      toggle.focus();
     }
+  });
+};
 
-    var button = document.createElement("button");
+/* ---------- Timeline disclosure panels ---------- */
+const initTimeline = () => {
+  for (const node of document.querySelectorAll("[data-timeline] .tl-node")) {
+    const content = node.querySelector(".tl-head-content");
+    const panel = node.querySelector(".tl-panel");
+    if (!content || !panel?.id) continue;
+
+    const button = document.createElement("button");
     button.type = "button";
     button.className = "tl-toggle";
     button.setAttribute("aria-expanded", "false");
     button.setAttribute("aria-controls", panel.id);
-    button.append.apply(button, Array.from(content.childNodes));
+    button.append(...content.childNodes);
 
-    var chevron = document.createElement("span");
+    const chevron = document.createElement("span");
     chevron.className = "tl-chevron";
     chevron.setAttribute("aria-hidden", "true");
     button.append(chevron);
@@ -69,216 +65,211 @@
     content.replaceWith(button);
     panel.hidden = true;
 
-    var setOpen = function (open) {
+    const setOpen = (open) => {
       button.setAttribute("aria-expanded", String(open));
       panel.hidden = !open;
     };
 
-    button.addEventListener("click", function () {
+    button.addEventListener("click", () => {
       setOpen(button.getAttribute("aria-expanded") !== "true");
     });
 
     /* Escape closes the open panel and returns focus to its button */
-    node.addEventListener("keydown", function (event) {
+    node.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !panel.hidden) {
         event.stopPropagation();
         setOpen(false);
         button.focus();
       }
     });
-  });
-  /* ---------- Contact form: conditional groups and inline validation ----------
-     Without JavaScript both groups stay visible and the browser validates.
-     All message text lives in the page HTML; this code only shows or hides it. */
-  var contactForm = document.querySelector("form[data-contact-form]");
+  }
+};
 
-  if (contactForm) {
-    var audienceRadios = contactForm.querySelectorAll("input[name='audience']");
-    var audienceGroups = contactForm.querySelectorAll("[data-audience-group]");
-    var orgName = contactForm.querySelector("#org-name");
-    var summary = contactForm.querySelector(".error-summary");
+/* ---------- Contact form: conditional groups and inline validation ----------
+   Without JavaScript both groups stay visible and the browser validates.
+   All message text lives in the page HTML; this code only shows or hides it. */
+const initContactForm = () => {
+  const form = document.querySelector("form[data-contact-form]");
+  if (!form) return;
 
-    contactForm.noValidate = true;
+  const audienceRadios = form.querySelectorAll("input[name='audience']");
+  const audienceGroups = form.querySelectorAll("[data-audience-group]");
+  const orgName = form.querySelector("#org-name");
+  const summary = form.querySelector(".error-summary");
 
-    var syncAudience = function () {
-      var chosen = contactForm.querySelector("input[name='audience']:checked");
-      var key = chosen ? chosen.getAttribute("data-audience") : "";
-      audienceGroups.forEach(function (group) {
-        var show = group.getAttribute("data-audience-group") === key;
-        group.hidden = !show;
-        group.disabled = !show;
-      });
-      if (orgName) {
-        orgName.required = key === "organization";
-        if (key !== "organization") {
-          clearError(orgName.closest("[data-field]"));
-        }
+  form.noValidate = true;
+
+  const controlsOf = (field) => field.querySelectorAll("input, select, textarea");
+
+  const summaryItemFor = (field) =>
+    summary?.querySelector(`[data-summary-for='${field.dataset.field}']`);
+
+  /* The error text only joins the control's description while it is showing */
+  const toggleDescribedBy = (control, id, add) => {
+    const ids = (control.getAttribute("aria-describedby") ?? "")
+      .split(/\s+/)
+      .filter((value) => value && value !== id);
+    if (add) ids.push(id);
+
+    if (ids.length) {
+      control.setAttribute("aria-describedby", ids.join(" "));
+    } else {
+      control.removeAttribute("aria-describedby");
+    }
+  };
+
+  const showError = (field) => {
+    const error = field.querySelector(".field-error");
+    if (error) error.hidden = false;
+
+    for (const control of controlsOf(field)) {
+      control.setAttribute("aria-invalid", "true");
+      if (error) toggleDescribedBy(control, error.id, true);
+    }
+
+    const item = summaryItemFor(field);
+    if (item) item.hidden = false;
+  };
+
+  const clearError = (field) => {
+    if (!field) return;
+
+    const error = field.querySelector(".field-error");
+    if (error) error.hidden = true;
+
+    for (const control of controlsOf(field)) {
+      control.removeAttribute("aria-invalid");
+      if (error) toggleDescribedBy(control, error.id, false);
+    }
+
+    const item = summaryItemFor(field);
+    if (item) item.hidden = true;
+
+    if (summary && !summary.querySelector("li:not([hidden])")) {
+      summary.hidden = true;
+    }
+  };
+
+  const fieldIsValid = (field) =>
+    [...controlsOf(field)].every((control) => control.disabled || control.checkValidity());
+
+  const syncAudience = () => {
+    const chosen = form.querySelector("input[name='audience']:checked");
+    const key = chosen?.dataset.audience ?? "";
+
+    for (const group of audienceGroups) {
+      const show = group.dataset.audienceGroup === key;
+      group.hidden = !show;
+      group.disabled = !show;
+    }
+
+    if (orgName) {
+      orgName.required = key === "organization";
+      if (key !== "organization") clearError(orgName.closest("[data-field]"));
+    }
+  };
+
+  for (const radio of audienceRadios) {
+    radio.addEventListener("change", syncAudience);
+  }
+
+  for (const field of form.querySelectorAll("[data-field]")) {
+    const revalidate = () => {
+      if (!field.querySelector(".field-error")?.hidden && fieldIsValid(field)) {
+        clearError(field);
       }
     };
+    field.addEventListener("input", revalidate);
+    field.addEventListener("change", revalidate);
+  }
 
-    var controlsOf = function (field) {
-      return field.querySelectorAll("input, select, textarea");
-    };
+  form.addEventListener("submit", (event) => {
+    let firstInvalid = null;
 
-    /* The error text only joins the control's description while it is showing */
-    var toggleDescribedBy = function (control, id, add) {
-      var ids = (control.getAttribute("aria-describedby") || "").split(/\s+/).filter(function (value) {
-        return value && value !== id;
-      });
-      if (add) {
-        ids.push(id);
-      }
-      if (ids.length) {
-        control.setAttribute("aria-describedby", ids.join(" "));
+    for (const field of form.querySelectorAll("[data-field]")) {
+      if (field.closest("fieldset[disabled]") || fieldIsValid(field)) {
+        clearError(field);
       } else {
-        control.removeAttribute("aria-describedby");
-      }
-    };
-
-    var showError = function (field) {
-      var error = field.querySelector(".field-error");
-      if (error) {
-        error.hidden = false;
-      }
-      controlsOf(field).forEach(function (control) {
-        control.setAttribute("aria-invalid", "true");
-        if (error) {
-          toggleDescribedBy(control, error.id, true);
-        }
-      });
-      var item = summary && summary.querySelector("[data-summary-for='" + field.getAttribute("data-field") + "']");
-      if (item) {
-        item.hidden = false;
-      }
-    };
-
-    function clearError(field) {
-      if (!field) {
-        return;
-      }
-      var error = field.querySelector(".field-error");
-      if (error) {
-        error.hidden = true;
-      }
-      controlsOf(field).forEach(function (control) {
-        control.removeAttribute("aria-invalid");
-        if (error) {
-          toggleDescribedBy(control, error.id, false);
-        }
-      });
-      var item = summary && summary.querySelector("[data-summary-for='" + field.getAttribute("data-field") + "']");
-      if (item) {
-        item.hidden = true;
-      }
-      if (summary && !summary.querySelector("li:not([hidden])")) {
-        summary.hidden = true;
+        showError(field);
+        firstInvalid ??= field;
       }
     }
 
-    var fieldIsValid = function (field) {
-      return Array.prototype.every.call(controlsOf(field), function (control) {
-        return control.disabled || control.checkValidity();
-      });
-    };
+    if (firstInvalid) {
+      event.preventDefault();
+      summary.hidden = false;
+      summary.focus();
+    }
+  });
 
-    audienceRadios.forEach(function (radio) {
-      radio.addEventListener("change", syncAudience);
+  syncAudience();
+};
+
+/* ---------- Photo lightbox (native <dialog>) ----------
+   Without JavaScript each "View larger" link simply opens the image file. */
+const initLightbox = () => {
+  const openers = document.querySelectorAll("a[data-lightbox]");
+  if (!openers.length || typeof HTMLDialogElement !== "function") return;
+
+  const isFrench = document.documentElement.lang.toLowerCase().startsWith("fr");
+
+  const dialog = document.createElement("dialog");
+  dialog.className = "lightbox";
+
+  const figure = document.createElement("figure");
+  const image = document.createElement("img");
+  const caption = document.createElement("figcaption");
+  figure.append(image, caption);
+
+  const closeButton = document.createElement("button");
+  closeButton.type = "button";
+  closeButton.className = "button lightbox__close";
+  closeButton.textContent = isFrench ? "Fermer" : "Close";
+
+  dialog.append(figure, closeButton);
+  document.body.append(dialog);
+
+  let lastOpener = null;
+
+  for (const link of openers) {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      const sourceFigure = link.closest("figure");
+      const thumb = sourceFigure?.querySelector("img");
+      const sourceCaption = sourceFigure?.querySelector("figcaption");
+
+      lastOpener = link;
+      image.src = link.getAttribute("href");
+      image.alt = thumb?.alt ?? "";
+      caption.textContent = sourceCaption?.textContent ?? "";
+      caption.hidden = !sourceCaption;
+      dialog.setAttribute("aria-label", link.textContent.trim());
+      dialog.showModal();
+      closeButton.focus();
     });
-
-    contactForm.querySelectorAll("[data-field]").forEach(function (field) {
-      var revalidate = function () {
-        if (!field.querySelector(".field-error").hidden && fieldIsValid(field)) {
-          clearError(field);
-        }
-      };
-      field.addEventListener("input", revalidate);
-      field.addEventListener("change", revalidate);
-    });
-
-    contactForm.addEventListener("submit", function (event) {
-      var firstInvalid = null;
-      contactForm.querySelectorAll("[data-field]").forEach(function (field) {
-        if (field.closest("fieldset[disabled]") || fieldIsValid(field)) {
-          clearError(field);
-        } else {
-          showError(field);
-          firstInvalid = firstInvalid || field;
-        }
-      });
-      if (firstInvalid) {
-        event.preventDefault();
-        summary.hidden = false;
-        summary.focus();
-      }
-    });
-
-    syncAudience();
   }
 
-  /* ---------- Photo lightbox (native <dialog>) ----------
-     Without JavaScript each "View larger" link simply opens the image file. */
-  var openers = document.querySelectorAll("a[data-lightbox]");
+  const restoreFocus = () => {
+    image.removeAttribute("src");
+    lastOpener?.focus();
+  };
 
-  if (openers.length && typeof HTMLDialogElement === "function") {
-    var isFrench = (document.documentElement.lang || "").toLowerCase().indexOf("fr") === 0;
-    var dialog = document.createElement("dialog");
-    dialog.className = "lightbox";
+  const closeLightbox = () => {
+    dialog.close();
+    restoreFocus();
+  };
 
-    var lbFigure = document.createElement("figure");
-    var lbImage = document.createElement("img");
-    var lbCaption = document.createElement("figcaption");
-    lbFigure.append(lbImage, lbCaption);
+  closeButton.addEventListener("click", closeLightbox);
 
-    var lbClose = document.createElement("button");
-    lbClose.type = "button";
-    lbClose.className = "button lightbox__close";
-    lbClose.textContent = isFrench ? "Fermer" : "Close";
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) closeLightbox();
+  });
 
-    dialog.append(lbFigure, lbClose);
-    document.body.append(dialog);
+  /* Escape (handled natively by <dialog>) also returns focus to the link */
+  dialog.addEventListener("close", restoreFocus);
+};
 
-    var lastOpener = null;
-
-    openers.forEach(function (link) {
-      link.addEventListener("click", function (event) {
-        event.preventDefault();
-        var figure = link.closest("figure");
-        var thumb = figure ? figure.querySelector("img") : null;
-        var caption = figure ? figure.querySelector("figcaption") : null;
-
-        lastOpener = link;
-        lbImage.src = link.getAttribute("href");
-        lbImage.alt = thumb ? thumb.alt : "";
-        lbCaption.textContent = caption ? caption.textContent : "";
-        lbCaption.hidden = !caption;
-        dialog.setAttribute("aria-label", link.textContent.trim());
-        dialog.showModal();
-        lbClose.focus();
-      });
-    });
-
-    var restoreFocus = function () {
-      lbImage.removeAttribute("src");
-      if (lastOpener) {
-        lastOpener.focus();
-      }
-    };
-
-    var closeLightbox = function () {
-      dialog.close();
-      restoreFocus();
-    };
-
-    lbClose.addEventListener("click", closeLightbox);
-
-    dialog.addEventListener("click", function (event) {
-      if (event.target === dialog) {
-        closeLightbox();
-      }
-    });
-
-    /* Escape (handled natively by <dialog>) also returns focus to the link */
-    dialog.addEventListener("close", restoreFocus);
-  }
-
-})();
+initNavigation();
+initTimeline();
+initContactForm();
+initLightbox();
