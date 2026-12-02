@@ -4,6 +4,77 @@
 
 document.documentElement.classList.add("js");
 
+/* ---------- Theme: light, dark, or system ----------
+   "system" means no data-theme attribute, so the CSS follows the operating
+   system through prefers-color-scheme. The saved choice is applied first,
+   before any other setup, to keep a flash of the wrong theme as short as a
+   deferred script allows. */
+const THEME_KEY = "millar-piano-duo-theme";
+
+const readTheme = () => {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    return saved === "light" || saved === "dark" ? saved : "system";
+  } catch {
+    return "system"; /* storage blocked: the choice just lasts for this page */
+  }
+};
+
+const applyTheme = (theme) => {
+  if (theme === "system") {
+    document.documentElement.removeAttribute("data-theme");
+  } else {
+    document.documentElement.dataset.theme = theme;
+  }
+};
+
+const saveTheme = (theme) => {
+  try {
+    if (theme === "system") localStorage.removeItem(THEME_KEY);
+    else localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    /* ignore: the theme still changes on this page */
+  }
+};
+
+applyTheme(readTheme());
+
+const initThemeSwitch = () => {
+  const group = document.querySelector("[data-theme-switch]");
+  if (!group) return;
+
+  const buttons = [...group.querySelectorAll("[data-theme-choice]")];
+
+  const showSelected = (theme) => {
+    for (const button of buttons) {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.themeChoice === theme),
+      );
+    }
+  };
+
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const theme = button.dataset.themeChoice;
+      applyTheme(theme);
+      saveTheme(theme);
+      showSelected(theme);
+    });
+  }
+
+  /* Keep other open tabs in step with a change made in this one */
+  window.addEventListener("storage", (event) => {
+    if (event.key !== THEME_KEY) return;
+    const theme = readTheme();
+    applyTheme(theme);
+    showSelected(theme);
+  });
+
+  showSelected(readTheme());
+  group.hidden = false;
+};
+
 /* ---------- Mobile navigation toggle ---------- */
 const initNavigation = () => {
   const nav = document.getElementById("site-nav");
@@ -269,6 +340,7 @@ const initLightbox = () => {
   dialog.addEventListener("close", restoreFocus);
 };
 
+initThemeSwitch();
 initNavigation();
 initTimeline();
 initContactForm();

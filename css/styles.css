@@ -1,8 +1,16 @@
 /* ==========================================================================
    Millar Piano Duo – shared styles
    Vanilla CSS3 only. Logical properties and relative units throughout.
-   Palette contrast (checked): ink on cream 14.9:1, burgundy on cream 6.4:1,
-   cream on charcoal 12.6:1, gold on charcoal 10.1:1.
+   Palette contrast (checked, WCAG 2.x): ink on snow 15.2:1, ink-soft on
+   snow 8.1:1, accent (links) on snow 7.3:1 and on frost 6.4:1, snow on
+   slate 10.5:1, mist on slate 8.3:1, ice (links on dark) on slate 8.5:1
+   and on slate-deep 11.4:1, snow on steel 6.2:1. Dark theme: text on page
+   15.6:1, text-soft 10.4:1, links 10.1:1, borders 5.8:1. Each custom
+   property below also lists its own ratios.
+
+   Theme: light and dark both live in :root through light-dark(). With no
+   JavaScript the site follows the operating system; the header toggle sets
+   data-theme="light" or "dark" on <html> (no attribute means System).
    ========================================================================== */
 
 /* ---------- Fonts (self-hosted, SIL Open Font License) ---------- */
@@ -54,6 +62,11 @@
   /* Cool palette drawn from the Linktree page (#6a899a, #4a616d, #f9f8fe).
      Linktree's own white-on-#6a899a pairing is only 3.5:1, so #6a899a is
      kept for decoration and the darker #4a616d carries text. */
+  /* Light and dark are both defined here with light-dark(), so the site
+     follows the operating-system setting with no JavaScript at all. The
+     header toggle only sets data-theme on <html> to force one or the other. */
+  color-scheme: light dark;
+
   --slate: #2c3e49;
   --slate-deep: #1b2931;
   --steel: #4a616d; /* snow on steel 6.2:1 */
@@ -67,7 +80,21 @@
   --accent-dark: #1f4258;
   --ice: #cfe4f0; /* 11.4:1 on slate-deep */
   --mist: #d5e1e8;
-  --edge: #5a717e; /* 4.9:1 on snow, 4.3:1 on frost: borders of interactive controls */
+
+  /* Theme-aware roles. Dark values are checked against all three dark
+     surfaces (page #121b21, alt #18232a, surface #1e2b34):
+     text 15.6 / 14.3 / 12.9:1, text-soft 10.4 / 9.5 / 8.6:1,
+     link 10.1 / 9.2 / 8.4:1, edge 5.8 / 5.3 / 4.8:1 (needs 3:1),
+     focus ice 13.3 / 12.2 / 11.0:1. */
+  --page-bg: light-dark(var(--snow), #121b21);
+  --surface-alt: light-dark(var(--frost), #18232a);
+  --surface: light-dark(var(--paper), #1e2b34);
+  --text: light-dark(var(--ink), #edf3f6);
+  --text-soft: light-dark(var(--ink-soft), #bccad2);
+  --link: light-dark(var(--accent), #9fcbe3);
+  --link-strong: light-dark(var(--accent-dark), #ffffff);
+  --edge: light-dark(#5a717e, #7f98a6); /* light: 4.9:1 on snow, 4.3:1 on frost: borders of interactive controls */
+  --rule: light-dark(var(--mist), #34464f); /* decorative dividers only */
 
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI",
@@ -79,15 +106,22 @@
   --radius: 0.375rem;
 
   /* Context colours (overridden inside .on-dark) */
-  --bg: var(--snow);
-  --fg: var(--ink);
-  --fg-soft: var(--ink-soft);
-  --link: var(--accent);
-  --link-hover: var(--accent-dark);
-  --focus: var(--accent-dark);
-  --btn-bg: var(--accent);
-  --btn-fg: #ffffff;
-  --btn-hover: var(--accent-dark);
+  --bg: var(--page-bg);
+  --fg: var(--text);
+  --fg-soft: var(--text-soft);
+  --link-hover: var(--link-strong);
+  --focus: light-dark(var(--accent-dark), var(--ice));
+  --btn-bg: light-dark(var(--accent), var(--ice));
+  --btn-fg: light-dark(#ffffff, var(--slate-deep));
+  --btn-hover: light-dark(var(--accent-dark), #ffffff);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 .on-dark {
@@ -126,8 +160,8 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--snow);
-  color: var(--ink);
+  background-color: var(--page-bg);
+  color: var(--text);
   font-family: var(--font-body);
   font-size: 1.125rem;
   line-height: 1.65;
@@ -283,6 +317,7 @@ p .text-link:not(:only-child),
   grid-template-columns: 1fr auto auto;
   grid-template-areas:
     "brand lang toggle"
+    "theme theme theme"
     "nav nav nav";
   align-items: center;
   gap: 0.5rem 1rem;
@@ -323,6 +358,71 @@ p .text-link:not(:only-child),
   background: var(--fg);
   border-color: var(--fg);
   color: var(--bg);
+}
+
+/* ---------- Theme switch (Light / Dark / System) ----------
+   Hidden in the HTML and revealed by JavaScript, because it can do nothing
+   without it. Without JavaScript the site simply follows the system theme. */
+.theme-switch {
+  grid-area: theme;
+  justify-self: start;
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.theme-switch[hidden] {
+  display: none;
+}
+
+.theme-switch__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  padding-inline: 0.5rem;
+  border: 2px solid currentColor;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.theme-switch__button:hover {
+  background: color-mix(in srgb, var(--fg) 20%, transparent);
+}
+
+/* The selected option is filled, so it differs by more than colour */
+.theme-switch__button[aria-pressed="true"],
+.theme-switch__button[aria-pressed="true"]:hover {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
+}
+
+.theme-switch__icon {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Icon only on small screens; the text stays available to screen readers */
+.theme-switch__label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .site-nav {
@@ -435,13 +535,40 @@ p .text-link:not(:only-child),
   padding-block: 0.5rem;
 }
 
+/* Brand, theme switch, language link, and menu button share one row */
+@media (min-width: 40rem) {
+  .site-header__inner {
+    grid-template-columns: 1fr auto auto auto;
+    grid-template-areas:
+      "brand theme lang toggle"
+      "nav nav nav nav";
+  }
+
+  .theme-switch {
+    justify-self: end;
+  }
+}
+
 @media (min-width: 64rem) {
   .site-header__inner {
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto 1fr auto auto;
     grid-template-areas:
-      "brand lang"
-      "brand nav";
-    column-gap: 2rem;
+      "brand . theme lang"
+      "brand nav nav nav";
+    column-gap: 1rem;
+  }
+
+  .theme-switch__button {
+    padding-inline: 0.75rem;
+  }
+
+  .theme-switch__label {
+    position: static;
+    inline-size: auto;
+    block-size: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
   }
 
   .nav-toggle,
@@ -469,11 +596,11 @@ p .text-link:not(:only-child),
 }
 
 .section--snow {
-  --bg: var(--snow);
+  --bg: var(--page-bg);
 }
 
 .section--frost {
-  --bg: var(--frost);
+  --bg: var(--surface-alt);
 }
 
 .section--deep {
@@ -562,9 +689,9 @@ p .text-link:not(:only-child),
   display: inline-block;
   margin-block-end: 1rem;
   padding: 0.25rem 0.75rem;
-  border: 2px solid var(--accent);
+  border: 2px solid var(--link);
   border-radius: 999px;
-  color: var(--accent);
+  color: var(--link);
   font-size: 0.9rem;
   font-weight: 700;
 }
@@ -595,8 +722,8 @@ p .text-link:not(:only-child),
   padding-block: 0.5rem;
   padding-inline: 1rem;
   border-inline-start: 0.25rem solid var(--edge);
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--text);
 }
 
 .video-meta h3 {
@@ -708,8 +835,8 @@ p .text-link:not(:only-child),
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid var(--edge);
   border-radius: var(--radius);
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--text);
 }
 
 .program-card h3 {
@@ -733,8 +860,8 @@ p .text-link:not(:only-child),
   border: 1px solid var(--edge);
   border-inline-start-width: 0.25rem;
   border-radius: var(--radius);
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--text);
 }
 
 .event-list {
@@ -751,8 +878,8 @@ p .text-link:not(:only-child),
   padding: clamp(1rem, 3vw, 1.75rem);
   border: 1px solid var(--edge);
   border-radius: var(--radius);
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--text);
 }
 
 .event__date {
@@ -853,7 +980,7 @@ p .text-link:not(:only-child),
   block-size: 1.05rem;
   border: 3px solid var(--edge);
   border-radius: 50%;
-  background: var(--frost);
+  background: var(--surface-alt);
 }
 
 .tl-heading {
@@ -880,7 +1007,7 @@ p .text-link:not(:only-child),
 
 .tl-date {
   display: block;
-  color: var(--accent);
+  color: var(--link);
   font-family: var(--font-body);
   font-size: 0.95rem;
   font-weight: 700;
@@ -903,16 +1030,16 @@ p .text-link:not(:only-child),
   padding: 0.75rem 1rem;
   border: 2px solid var(--edge);
   border-radius: var(--radius);
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--text);
   font: inherit;
   text-align: start;
   cursor: pointer;
 }
 
 .tl-toggle:hover {
-  background: var(--snow);
-  border-color: var(--ink);
+  background: var(--page-bg);
+  border-color: var(--text);
 }
 
 .tl-toggle-text {
@@ -940,10 +1067,10 @@ p .text-link:not(:only-child),
   margin-block-start: -2px;
   padding: 1.25rem 1.25rem 1.5rem;
   border: 2px solid var(--edge);
-  border-block-start-color: var(--paper);
+  border-block-start-color: var(--surface);
   border-end-start-radius: var(--radius);
   border-end-end-radius: var(--radius);
-  background: var(--paper);
+  background: var(--surface);
 }
 
 .tl-panel[hidden] {
@@ -964,7 +1091,7 @@ p .text-link:not(:only-child),
 
 .tl-panel figure img {
   inline-size: 100%;
-  border: 1px solid var(--mist);
+  border: 1px solid var(--rule);
   border-radius: var(--radius);
 }
 
@@ -1163,8 +1290,8 @@ p .text-link:not(:only-child),
   padding: 1rem;
   border: 2px solid var(--edge);
   border-radius: var(--radius);
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--text);
 }
 
 .lightbox::backdrop {
@@ -1187,7 +1314,7 @@ p .text-link:not(:only-child),
 
 .lightbox figcaption {
   margin-block-start: 0.5rem;
-  color: var(--ink-soft);
+  color: var(--text-soft);
   font-size: 0.95rem;
 }
 
@@ -1216,7 +1343,7 @@ p .text-link:not(:only-child),
   display: grid;
   gap: 0.25rem 2rem;
   padding-block-end: 1.25rem;
-  border-block-end: 1px solid var(--mist);
+  border-block-end: 1px solid var(--rule);
 }
 
 .program__work,
@@ -1232,6 +1359,11 @@ p .text-link:not(:only-child),
 
 .program__arranger {
   display: block;
+}
+
+.program__detail {
+  margin: 0;
+  color: var(--fg-soft);
 }
 
 .program__movements {
@@ -1294,6 +1426,7 @@ ol.program__movements {
     text-align: end;
   }
 
+  .program__detail,
   .program__movements {
     grid-column: 1;
   }
@@ -1545,6 +1678,7 @@ ol.program__movements {
     grid-template-areas:
       "brand brand"
       "lang toggle"
+      "theme theme"
       "nav nav";
   }
 
@@ -1611,8 +1745,8 @@ ol.program__movements {
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid var(--edge);
   border-radius: var(--radius);
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--text);
 }
 
 .bio-card p {
@@ -1625,7 +1759,7 @@ ol.program__movements {
 
 .bio-card__count {
   margin-block: 0 1rem;
-  color: var(--ink-soft);
+  color: var(--text-soft);
   font-size: 0.95rem;
   font-weight: 700;
 }
@@ -1687,7 +1821,7 @@ ol.program__movements {
   align-items: baseline;
   gap: 0 1rem;
   padding-block: 0.25rem;
-  border-block-end: 1px solid var(--mist);
+  border-block-end: 1px solid var(--rule);
 }
 
 .file-list__meta {
@@ -1764,7 +1898,8 @@ ol.program__movements {
 
 /* ---------- Contact form ---------- */
 :root {
-  --danger: #9b1c1c; /* 8.4:1 on snow, 8.8:1 on white */
+  /* Light: 7.7:1 on snow, 8.2:1 on white. Dark: 8.6:1 on page, 7.2:1 on surface */
+  --danger: light-dark(#9b1c1c, #ff9b9b);
 }
 
 .contact-layout {
@@ -1783,7 +1918,7 @@ ol.program__movements {
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid var(--edge);
   border-radius: var(--radius);
-  background: var(--frost);
+  background: var(--surface-alt);
 }
 
 .contact-aside h2 {
@@ -1834,7 +1969,7 @@ ol.program__movements {
   padding: clamp(1rem, 3vw, 1.5rem);
   border: 1px solid var(--edge);
   border-radius: var(--radius);
-  background: var(--paper);
+  background: var(--surface);
 }
 
 .form .subform > legend {
@@ -1842,7 +1977,7 @@ ol.program__movements {
   inline-size: auto;
   padding-inline: 0.5rem;
   margin-inline-start: -0.5rem;
-  background: var(--paper);
+  background: var(--surface);
 }
 
 .form .subform .field:last-child {
@@ -1865,8 +2000,8 @@ ol.program__movements {
   padding: 0.5rem 0.75rem;
   border: 2px solid var(--edge);
   border-radius: var(--radius);
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--text);
   font: inherit;
 }
 
@@ -1887,7 +2022,7 @@ ol.program__movements {
   inline-size: 1.5rem;
   block-size: 1.5rem;
   margin: 0;
-  accent-color: var(--accent);
+  accent-color: var(--link);
 }
 
 .choice__hint {
@@ -1916,8 +2051,8 @@ ol.program__movements {
   padding: 1rem 1.25rem;
   border: 2px solid var(--danger);
   border-radius: var(--radius);
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--surface);
+  color: var(--text);
 }
 
 .error-summary h3 {
@@ -1976,5 +2111,12 @@ ol.program__movements {
   .nav-toggle__icon::before,
   .nav-toggle__icon::after {
     background: CanvasText;
+  }
+
+  .theme-switch__button[aria-pressed="true"] {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
   }
 }
