@@ -1,12 +1,10 @@
 /* ==========================================================================
    Millar Piano Duo – shared styles
    Vanilla CSS3 only. Logical properties and relative units throughout.
-   Palette contrast (checked, WCAG 2.x): ink on snow 15.2:1, ink-soft on
-   snow 8.1:1, accent (links) on snow 7.3:1 and on frost 6.4:1, snow on
-   slate 10.5:1, mist on slate 8.3:1, ice (links on dark) on slate 8.5:1
-   and on slate-deep 11.4:1, snow on steel 6.2:1. Dark theme: text on page
-   15.6:1, text-soft 10.4:1, links 10.1:1, borders 5.8:1. Each custom
-   property below also lists its own ratios.
+   Palette: cool ivory pages, warm charcoal dark bands, and stone-brown
+   accents for links (readable without clashing with photo colours).
+   Contrast (WCAG 2.x): ink on ivory ~14.7:1, soft ~7.8:1, accent ~9.5:1,
+   ivory links on deep charcoal ~11.8:1.
 
    Theme: light and dark both live in :root through light-dark(). With no
    JavaScript the site follows the operating system; the header toggle sets
@@ -59,42 +57,38 @@
 
 /* ---------- Custom properties ---------- */
 :root {
-  /* Cool palette drawn from the Linktree page (#6a899a, #4a616d, #f9f8fe).
-     Linktree's own white-on-#6a899a pairing is only 3.5:1, so #6a899a is
-     kept for decoration and the darker #4a616d carries text. */
+  /* Ivory surfaces, warm charcoal dark bands, stone accents for links.
+     Blue-gray accents were readable but clashed with photos; stone stays
+     distinct from body text without introducing a competing hue. */
   /* Light and dark are both defined here with light-dark(), so the site
      follows the operating-system setting with no JavaScript at all. The
      header toggle only sets data-theme on <html> to force one or the other. */
   color-scheme: light dark;
 
-  --slate: #2c3e49;
-  --slate-deep: #1b2931;
-  --steel: #4a616d; /* snow on steel 6.2:1 */
-  --dusty: #6a899a; /* decorative only, never text */
-  --snow: #f9f8fe;
-  --frost: #e3ecf1;
+  --slate: #2a2826;
+  --slate-deep: #1a1917;
+  --steel: #3d3a36; /* mid dark band between deep header and content */
+  --dusty: #8a8378; /* decorative only, never text */
+  --snow: #f6f5f1; /* cool ivory page */
+  --frost: #eceae4; /* soft ivory alt band */
   --paper: #ffffff;
-  --ink: #17232b; /* 15.2:1 on snow */
-  --ink-soft: #3d4f5a; /* 8.1:1 on snow, 7.1:1 on frost */
-  --accent: #2d5870; /* 7.3:1 on snow, 6.4:1 on frost */
-  --accent-dark: #1f4258;
-  --ice: #cfe4f0; /* 11.4:1 on slate-deep */
-  --mist: #d5e1e8;
+  --ink: #1a1816; /* ~14.7:1 on ivory */
+  --ink-soft: #5a554e; /* soft captions; still ≥4.5:1 on ivory */
+  --accent: #453f38; /* 9.5:1 on ivory: links and buttons */
+  --accent-dark: #2e2a26;
+  --ice: #e8e4dc; /* ~11.8:1 on slate-deep: links/buttons on dark */
+  --mist: #d5d2cb;
 
-  /* Theme-aware roles. Dark values are checked against all three dark
-     surfaces (page #121b21, alt #18232a, surface #1e2b34):
-     text 15.6 / 14.3 / 12.9:1, text-soft 10.4 / 9.5 / 8.6:1,
-     link 10.1 / 9.2 / 8.4:1, edge 5.8 / 5.3 / 4.8:1 (needs 3:1),
-     focus ice 13.3 / 12.2 / 11.0:1. */
-  --page-bg: light-dark(var(--snow), #121b21);
-  --surface-alt: light-dark(var(--frost), #18232a);
-  --surface: light-dark(var(--paper), #1e2b34);
-  --text: light-dark(var(--ink), #edf3f6);
-  --text-soft: light-dark(var(--ink-soft), #bccad2);
-  --link: light-dark(var(--accent), #9fcbe3);
+  /* Theme-aware roles. Dark surfaces are warm charcoal; light text is ivory. */
+  --page-bg: light-dark(var(--snow), #121110);
+  --surface-alt: light-dark(var(--frost), #1c1b19);
+  --surface: light-dark(var(--paper), #262422);
+  --text: light-dark(var(--ink), #f6f5f1);
+  --text-soft: light-dark(var(--ink-soft), #c9c4bb);
+  --link: light-dark(var(--accent), #e8e4dc);
   --link-strong: light-dark(var(--accent-dark), #ffffff);
-  --edge: light-dark(#5a717e, #7f98a6); /* light: 4.9:1 on snow, 4.3:1 on frost: borders of interactive controls */
-  --rule: light-dark(var(--mist), #34464f); /* decorative dividers only */
+  --edge: light-dark(#6b655c, #8a8378);
+  --rule: light-dark(var(--mist), #3a3834);
 
   --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI",
@@ -595,19 +589,25 @@ p .text-link:not(:only-child),
   color: var(--fg);
 }
 
+/* Light bands stay ivory/white in light mode; in dark mode they lift one
+   step above the page so dark/light sections still alternate. */
 .section--snow {
-  --bg: var(--page-bg);
+  --bg: light-dark(var(--snow), var(--surface));
 }
 
 .section--frost {
-  --bg: var(--surface-alt);
+  --bg: light-dark(var(--frost), var(--surface-alt));
+}
+
+.section--paper {
+  --bg: var(--surface); /* white in light mode; raised charcoal in dark mode */
 }
 
 .section--deep {
   --bg: var(--slate-deep);
 }
 
-/* Mid-tone steel blue (the Linktree button colour), light text */
+/* Mid charcoal band (page headers); light text when paired with .on-dark */
 .section--steel {
   --bg: var(--steel);
   --fg-soft: #ffffff;
@@ -674,6 +674,28 @@ p .text-link:not(:only-child),
 }
 
 /* ---------- Carmen feature ---------- */
+.feature-figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.feature-figures .feature-figure img,
+.feature-figures .feature-figure figcaption {
+  inline-size: 100%;
+  max-inline-size: none;
+  margin-inline: 0;
+}
+
+/* Same box for both portraits: equal columns already match width;
+   a shared ratio + cover makes the image frames the same height. */
+.feature-figures .feature-figure img {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center;
+}
+
 .feature-figure img {
   inline-size: min(100%, 22rem);
   margin-inline: auto;
@@ -694,6 +716,28 @@ p .text-link:not(:only-child),
   color: var(--link);
   font-size: 0.9rem;
   font-weight: 700;
+}
+
+/* Second Carmen band: watercolor on the left, room for a future description on the right */
+.placeholder-copy {
+  margin: 0;
+  color: var(--fg-soft);
+  font-style: italic;
+}
+
+.carmen-follow {
+  margin-block-start: clamp(2rem, 5vw, 3.5rem);
+}
+
+@media (min-width: 52rem) {
+  .carmen-follow .feature-figure {
+    justify-self: start;
+  }
+
+  .carmen-follow .feature-figure img,
+  .carmen-follow .feature-figure figcaption {
+    margin-inline: 0;
+  }
 }
 
 /* ---------- Featured video (Able Player) ---------- */
@@ -962,7 +1006,7 @@ p .text-link:not(:only-child),
 
 .tl-node {
   position: relative;
-  padding-block-end: 1.25rem;
+  padding-block-end: 0.65rem;
   padding-inline-start: 2rem;
   border-inline-start: 3px solid var(--edge);
 }
@@ -1166,7 +1210,7 @@ p .text-link:not(:only-child),
   .tl-node {
     inline-size: calc(50% - 2.5rem);
     padding-inline: 0;
-    padding-block-end: 1.5rem;
+    padding-block-end: 0.75rem;
     border-inline-start: 0;
   }
 
