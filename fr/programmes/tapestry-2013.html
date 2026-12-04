@@ -24,23 +24,28 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/playfair-display-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
 
   <script type="module" src="/js/main.js" defer></script>
 </head>
-<body>
+<body class="ink-wave-2">
   <a class="skip-link" href="#main">Passer au contenu principal</a>
 
   <header class="site-header section--deep on-dark">
     <div class="container site-header__inner">
       <a class="brand" href="/fr/">Millar Piano Duo</a>
-      <a class="lang-switch" href="/en/programs/tapestry-2013.html" lang="en" hreflang="en">English</a>
-      <div class="theme-switch" role="group" aria-label="Thème d’affichage" data-theme-switch hidden>
-        <button type="button" class="theme-switch__button" data-theme-choice="light" aria-pressed="false"><svg class="theme-switch__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><span class="theme-switch__label">Clair</span></button>
-        <button type="button" class="theme-switch__button" data-theme-choice="dark" aria-pressed="false"><svg class="theme-switch__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span class="theme-switch__label">Sombre</span></button>
-        <button type="button" class="theme-switch__button" data-theme-choice="system" aria-pressed="false"><svg class="theme-switch__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="theme-switch__label">Système</span></button>
+      <div class="site-toggles">
+        <div class="lang-disclosure" data-lang-switch>
+          <a class="site-toggle site-toggle--lang" href="/en/programs/tapestry-2013.html" lang="en" hreflang="en" data-lang-other><span class="site-toggle__flag" aria-hidden="true">🇨🇦</span><span class="site-toggle__text" lang="en">English</span></a>
+        </div>
+        <div class="theme-disclosure" data-theme-switch hidden>
+          <button type="button" class="site-toggle site-toggle--theme" data-theme-toggle aria-expanded="false">
+            <svg class="site-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-theme-icon></svg>
+            <span class="site-toggle__text" data-theme-label">Système</span>
+          </button>
+        </div>
       </div>
       <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
         <ul>
@@ -152,10 +157,9 @@
 
   <footer class="site-footer section--deep on-dark">
     <div class="container site-footer__inner">
-      <div>
+      <div class="site-footer__brand">
         <p><strong>Millar Piano Duo</strong></p>
         <p>Toronto, Ontario, Canada</p>
-        <p><small>&copy; 2026 Millar Piano Duo</small></p>
       </div>
       <nav class="footer-nav" aria-label="Pied de page">
         <ul>
@@ -168,6 +172,10 @@
           <li><a href="/fr/contact.html">Contact</a></li>
         </ul>
       </nav>
+      <div class="site-footer__credits">
+        <p><small>&copy; 2026 Millar Piano Duo</small></p>
+        <p><small>Conception du site par Lisa Raposa Millar</small></p>
+      </div>
     </div>
   </footer>
 </body>

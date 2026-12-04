@@ -1,4 +1,5 @@
-Playfair Display and Atkinson Hyperlegible are distributed under the SIL Open
-Font License, Version 1.1 (https://openfontlicense.org). The font files in this
-folder were obtained from Google Fonts and are self-hosted so that visitors'
-browsers do not contact Google when loading the site.
+Cormorant Garamond and Source Sans 3 are distributed under the SIL Open Font
+License, Version 1.1 (https://openfontlicense.org). The font files in this
+folder were obtained from Fontsource (upstream Google Fonts / Adobe) and are
+self-hosted so that visitors' browsers do not contact a third-party CDN when
+loading the site.

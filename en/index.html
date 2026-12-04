@@ -24,8 +24,8 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/playfair-display-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/vendor/ableplayer/ableplayer.min.css">
   <link rel="stylesheet" href="/css/styles.css">
 
@@ -33,17 +33,22 @@
   <script src="/vendor/ableplayer/ableplayer.min.js" defer></script>
   <script type="module" src="/js/main.js" defer></script>
 </head>
-<body>
+<body class="ink-wave-4">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header section--deep on-dark">
     <div class="container site-header__inner">
       <a class="brand" href="/en/">Millar Piano Duo</a>
-      <a class="lang-switch" href="/fr/" lang="fr-CA" hreflang="fr-CA">Français</a>
-      <div class="theme-switch" role="group" aria-label="Color theme" data-theme-switch hidden>
-        <button type="button" class="theme-switch__button" data-theme-choice="light" aria-pressed="false"><svg class="theme-switch__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><span class="theme-switch__label">Light</span></button>
-        <button type="button" class="theme-switch__button" data-theme-choice="dark" aria-pressed="false"><svg class="theme-switch__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span class="theme-switch__label">Dark</span></button>
-        <button type="button" class="theme-switch__button" data-theme-choice="system" aria-pressed="false"><svg class="theme-switch__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="theme-switch__label">System</span></button>
+      <div class="site-toggles">
+        <div class="lang-disclosure" data-lang-switch>
+          <a class="site-toggle site-toggle--lang" href="/fr/" lang="fr-CA" hreflang="fr-CA" data-lang-other><span class="site-toggle__flag" aria-hidden="true">🇫🇷</span><span class="site-toggle__text" lang="fr-CA">Français</span></a>
+        </div>
+        <div class="theme-disclosure" data-theme-switch hidden>
+          <button type="button" class="site-toggle site-toggle--theme" data-theme-toggle aria-expanded="false">
+            <svg class="site-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-theme-icon></svg>
+            <span class="site-toggle__text" data-theme-label">System</span>
+          </button>
+        </div>
       </div>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
@@ -62,27 +67,35 @@
   <main id="main" tabindex="-1">
 
     <!-- 1. Hero -->
-    <section class="hero section--deep on-dark" aria-labelledby="hero-title">
+    <section class="hero section--deep on-dark section--viewport" aria-labelledby="hero-title">
       <div class="container split">
+        <figure class="hero__figure">
+          <picture>
+            <source
+              media="(max-width: 51.99rem)"
+              srcset="/images/bio-duo-columns-480.jpg 480w, /images/bio-duo-columns-800.jpg 800w, /images/bio-duo-columns-1200.jpg 1200w, /images/bio-duo-columns-1600.jpg 1600w"
+              sizes="100vw"
+              width="1600" height="1036">
+            <img
+              src="/images/press-columns-portrait-800.jpg"
+              srcset="/images/press-columns-portrait-480.jpg 480w, /images/press-columns-portrait-800.jpg 800w, /images/press-columns-portrait-large.jpg 981w"
+              sizes="(min-width: 52rem) 26rem, 100vw"
+              width="981" height="1600"
+              alt="Gregory Millar and Lisa Raposa Millar standing side by side beneath a colonnade, smiling at the camera. Gregory wears a dark jacket over a grey shirt; Lisa wears black.">
+          </picture>
+          <figcaption>Photo: <a href="https://www.okmontreal.com">oKmontreal</a></figcaption>
+        </figure>
         <div class="hero__text">
           <p class="eyebrow">Toronto-based piano duo</p>
           <h1 id="hero-title">Millar Piano Duo</h1>
           <!-- DRAFT intro: please review and edit -->
-          <p class="hero__intro">Pianists Gregory Millar and Lisa Raposa Millar have been giving high-energy performances since 2008 in venues and concert series across Canada and the United States. Now in development is their first full-length album, a recording of Elizabeth Raum’s <cite>Prosper Mérimée’s Carmen</cite>, for piano four hands and narrator.</p>
+          <p class="hero__intro">Pianists Gregory Millar and Lisa Raposa Millar have been giving high-energy performances since 2008 in venues and concert series in Canada and the United States.</p>
+          <p class="hero__intro hero__intro--more">Now in development is their first full-length album, a recording of Elizabeth Raum’s <cite>Prosper Mérimée’s Carmen</cite>, for piano four hands and narrator.</p>
           <div class="button-row">
             <a class="button" href="/en/videos.html">Watch our videos</a>
             <a class="button button--secondary" href="/en/contact.html">Booking and inquiries</a>
           </div>
         </div>
-        <figure class="hero__figure">
-          <img
-            src="/images/press-columns-portrait-800.jpg"
-            srcset="/images/press-columns-portrait-480.jpg 480w, /images/press-columns-portrait-800.jpg 800w, /images/press-columns-portrait-large.jpg 981w"
-            sizes="(min-width: 52rem) 26rem, 100vw"
-            width="981" height="1600"
-            alt="Gregory and Lisa standing side by side along a stone colonnade, smiling. Gregory wears a dark jacket and grey shirt; Lisa wears a black top with a long skirt printed with large white flowers.">
-          <figcaption>Photo: <a href="https://www.okmontreal.com">oKmontreal</a></figcaption>
-        </figure>
       </div>
     </section>
 
@@ -156,96 +169,6 @@
           <li class="tl-node">
             <h3 class="tl-heading">
               <span class="tl-head-content">
-                <img class="tl-thumb tl-thumb--top" src="/images/tl-2008-first-concert-program-480.jpg" alt="" width="480" height="582" loading="lazy">
-                <span class="tl-toggle-text">
-                  <span class="tl-date"><time datetime="2008-10-12">October 12, 2008</time></span>
-                  <span class="tl-title">Our First Concert</span>
-                </span>
-              </span>
-            </h3>
-            <div class="tl-panel" id="tl-2008">
-              <div class="tl-panel-grid">
-                <figure>
-                  <img src="/images/tl-2008-first-concert-program-480.jpg"
-                       srcset="/images/tl-2008-first-concert-program-480.jpg 480w, /images/tl-2008-first-concert-program-800.jpg 800w"
-                       sizes="(min-width: 40rem) 14rem, calc(100vw - 6rem)"
-                       width="800" height="971" loading="lazy"
-                       alt="Concert program cover: “Spotlight on Faculty Concert Series. Lisa Raposa, piano; Gregory Millar, piano. Music of Ravel, Poulenc, Barber, and Brahms. Sunday, October 12, 2008, 2:00 pm, Granger Homestead, Canandaigua.” Hochstein School of Music and Dance, Rochester, New York.">
-                  <p class="view-larger"><a href="/images/tl-2008-first-concert-program-large.jpg" data-lightbox>View larger<span class="visually-hidden"> image: Our First Concert</span></a></p>
-                </figure>
-                <div>
-                  <p>Our first concert together was part of the Hochstein School of Music &amp; Dance’s “Spotlight on Faculty” concert series, newly held at the Granger Homestead. The school had recently established a satellite program in Canandaigua, New York. The program featured music by Ravel, Poulenc, Barber, and Brahms.</p>
-                  <ul class="tl-links">
-                    <li><a href="/en/programs/first-concert-2008.html">Read the program (web page)</a></li>
-                    <li><a href="/docs/millar-piano-duo-first-concert-2008.pdf">View the original program (PDF, scanned, 2 pages)</a></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </li>
-
-          <li class="tl-node">
-            <h3 class="tl-heading">
-              <span class="tl-head-content">
-                <img class="tl-thumb" src="/images/tl-2016-stewart-hall-480.jpg" alt="" width="480" height="320" loading="lazy">
-                <span class="tl-toggle-text">
-                  <span class="tl-date"><time datetime="2016-02-07">February 7, 2016</time></span>
-                  <span class="tl-title">Satie and Stravinsky at Stewart Hall</span>
-                </span>
-              </span>
-            </h3>
-            <div class="tl-panel" id="tl-2016">
-              <div class="tl-panel-grid">
-                <figure>
-                  <img src="/images/tl-2016-stewart-hall-480.jpg"
-                       srcset="/images/tl-2016-stewart-hall-480.jpg 480w, /images/tl-2016-stewart-hall-800.jpg 800w"
-                       sizes="(min-width: 40rem) 14rem, calc(100vw - 6rem)"
-                       width="800" height="533" loading="lazy"
-                       alt="Gregory Millar and Lisa Raposa Millar standing beside a grand piano in front of tall windows.">
-                  <figcaption>Stewart Hall, Pointe-Claire, 2016. Photo: Marc Schultz</figcaption>
-                  <p class="view-larger"><a href="/images/tl-2016-stewart-hall-800.jpg" data-lightbox>View larger<span class="visually-hidden"> image: Satie and Stravinsky at Stewart Hall</span></a></p>
-                </figure>
-                <div>
-                  <p>For the Sunday Rendez-vous series at the Pointe-Claire Cultural Centre, Stewart Hall, in Quebec, we performed a program of Fauré, Satie, Rachmaninoff and Stravinsky, including <cite>Petrushka</cite> in the composer’s original version for piano four hands.</p>
-                  <ul class="tl-links">
-                    <li><a href="/en/programs/satie-and-stravinsky-2016.html">Read the program (web page)</a></li>
-                    <li><a href="/docs/millar-piano-duo-satie-stravinsky-2016.pdf">View the original program (PDF, scanned, 2 pages, English and French)</a></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </li>
-
-          <li class="tl-node">
-            <h3 class="tl-heading">
-              <span class="tl-head-content">
-                <img class="tl-thumb" src="/images/tl-2019-ormta-workshop-480.jpg" alt="" width="480" height="371" loading="lazy">
-                <span class="tl-toggle-text">
-                  <span class="tl-date"><time datetime="2019-01-28">January 28, 2019</time></span>
-                  <span class="tl-title">Workshop: Piano Duets from the 18th Century Onward</span>
-                </span>
-              </span>
-            </h3>
-            <div class="tl-panel" id="tl-2019">
-              <div class="tl-panel-grid">
-                <figure>
-                  <img src="/images/tl-2019-ormta-workshop-480.jpg"
-                       srcset="/images/tl-2019-ormta-workshop-480.jpg 480w, /images/tl-2019-ormta-workshop-800.jpg 800w"
-                       sizes="(min-width: 40rem) 14rem, calc(100vw - 6rem)"
-                       width="800" height="618" loading="lazy"
-                       alt="Workshop slide titled “An Exploration of Piano Duets from the 18th Century Onward,” by Millar Piano Duo, Gregory Millar and Lisa Raposa, beside an orange-tinted photograph of four hands on a piano keyboard.">
-                  <p class="view-larger"><a href="/images/tl-2019-ormta-workshop-large.jpg" data-lightbox>View larger<span class="visually-hidden"> image: Workshop: Piano Duets from the 18th Century Onward</span></a></p>
-                </figure>
-                <div>
-                  <p>The Millar Piano Duo (Gregory Millar and Lisa Raposa Millar) presented “An Exploration of Piano Duets from the 18th Century Onward” for the Ontario Registered Music Teachers’ Association (ORMTA), Central Toronto Branch, on <time datetime="2019-01-28">Monday, January 28, 2019</time>. With commentary on the social history of the piano, they explored four-hand compositions through the centuries, including the very first piano duet ever composed.</p>
-                </div>
-              </div>
-            </div>
-          </li>
-
-          <li class="tl-node">
-            <h3 class="tl-heading">
-              <span class="tl-head-content">
                 <img class="tl-thumb" src="/images/tl-2019-clavier-480.jpg" alt="" width="480" height="270" loading="lazy">
                 <span class="tl-toggle-text">
                   <span class="tl-date"><time datetime="2019-11-23">November 23, 2019</time></span>
@@ -277,7 +200,7 @@
             </div>
           </li>
 
-          <li class="tl-node">
+<li class="tl-node">
             <h3 class="tl-heading">
               <span class="tl-head-content">
                 <img class="tl-thumb tl-thumb--top" src="/images/tl-2020-livestream-poster-480.jpg" alt="" width="480" height="679" loading="lazy">
@@ -305,7 +228,7 @@
             </div>
           </li>
 
-          <li class="tl-node">
+<li class="tl-node">
             <h3 class="tl-heading">
               <span class="tl-head-content">
                 <img class="tl-thumb tl-thumb--top" src="/images/tl-2023-music-on-the-hill-480.jpg" alt="" width="480" height="640" loading="lazy">
@@ -336,38 +259,7 @@
             </div>
           </li>
 
-          <li class="tl-node">
-            <h3 class="tl-heading">
-              <span class="tl-head-content">
-                <img class="tl-thumb" src="/images/tl-2025-monarch-480.jpg" alt="" width="480" height="267" loading="lazy">
-                <span class="tl-toggle-text">
-                  <span class="tl-date"><time datetime="2025-08-14">August 14, 2025</time></span>
-                  <span class="tl-title">Monarch Life Cycle Collaboration</span>
-                </span>
-              </span>
-            </h3>
-            <div class="tl-panel" id="tl-2025">
-              <div class="tl-panel-grid">
-                <figure>
-                  <img src="/images/tl-2025-monarch-480.jpg"
-                       srcset="/images/tl-2025-monarch-480.jpg 480w, /images/tl-2025-monarch-800.jpg 800w"
-                       sizes="(min-width: 40rem) 14rem, calc(100vw - 6rem)"
-                       width="800" height="445" loading="lazy"
-                       alt="An orange and black monarch butterfly resting on bright red flowers, with green fields behind it.">
-                  <figcaption>Video still. Video: Michael Clauss</figcaption>
-                  <p class="view-larger"><a href="/images/tl-2025-monarch-large.jpg" data-lightbox>View larger<span class="visually-hidden"> image: Monarch Life Cycle Collaboration</span></a></p>
-                </figure>
-                <div>
-                  <p><cite>Monarch Life Cycle</cite> is a collaboration with Michael Clauss of New Hampshire, created as part of YouTube’s #PartnerPerksCollabs initiative. Captured and edited by Clauss, the timelapse documents the complete metamorphosis and life cycle of the monarch butterfly. Gregory Millar and Lisa Raposa Millar perform “<span lang="fr">III. Le jardin de Dolly</span>” from Gabriel Fauré’s <cite>Dolly</cite>, Op. 56.</p>
-                  <ul class="tl-links">
-                    <li><a href="https://www.youtube.com/watch?v=RvYvqgvI7mw">Watch the video on YouTube</a></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </li>
-
-          <li class="tl-node">
+<li class="tl-node">
             <h3 class="tl-heading">
               <span class="tl-head-content">
                 <img class="tl-thumb" src="/images/tl-2026-remenyi-480.jpg" alt="" width="480" height="640" loading="lazy">
@@ -409,10 +301,9 @@
 
   <footer class="site-footer section--deep on-dark">
     <div class="container site-footer__inner">
-      <div>
+      <div class="site-footer__brand">
         <p><strong>Millar Piano Duo</strong></p>
         <p>Toronto, Ontario, Canada</p>
-        <p><small>&copy; 2026 Millar Piano Duo</small></p>
       </div>
       <nav class="footer-nav" aria-label="Footer">
         <ul>
@@ -425,6 +316,10 @@
           <li><a href="/en/contact.html">Contact</a></li>
         </ul>
       </nav>
+      <div class="site-footer__credits">
+        <p><small>&copy; 2026 Millar Piano Duo</small></p>
+        <p><small>Site design by Lisa Raposa Millar</small></p>
+      </div>
     </div>
   </footer>
 </body>
