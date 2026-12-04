@@ -24,23 +24,28 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/playfair-display-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/css/styles.css">
 
   <script type="module" src="/js/main.js" defer></script>
 </head>
-<body>
+<body class="ink-wave-2">
   <a class="skip-link" href="#main">Skip to main content</a>
 
   <header class="site-header section--deep on-dark">
     <div class="container site-header__inner">
       <a class="brand" href="/en/">Millar Piano Duo</a>
-      <a class="lang-switch" href="/fr/calendrier.html" lang="fr-CA" hreflang="fr-CA">Français</a>
-      <div class="theme-switch" role="group" aria-label="Color theme" data-theme-switch hidden>
-        <button type="button" class="theme-switch__button" data-theme-choice="light" aria-pressed="false"><svg class="theme-switch__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg><span class="theme-switch__label">Light</span></button>
-        <button type="button" class="theme-switch__button" data-theme-choice="dark" aria-pressed="false"><svg class="theme-switch__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span class="theme-switch__label">Dark</span></button>
-        <button type="button" class="theme-switch__button" data-theme-choice="system" aria-pressed="false"><svg class="theme-switch__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="theme-switch__label">System</span></button>
+      <div class="site-toggles">
+        <div class="lang-disclosure" data-lang-switch>
+          <a class="site-toggle site-toggle--lang" href="/fr/calendrier.html" lang="fr-CA" hreflang="fr-CA" data-lang-other><span class="site-toggle__flag" aria-hidden="true">🇫🇷</span><span class="site-toggle__text" lang="fr-CA">Français</span></a>
+        </div>
+        <div class="theme-disclosure" data-theme-switch hidden>
+          <button type="button" class="site-toggle site-toggle--theme" data-theme-toggle aria-expanded="false">
+            <svg class="site-toggle__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" data-theme-icon></svg>
+            <span class="site-toggle__text" data-theme-label">System</span>
+          </button>
+        </div>
       </div>
       <nav id="site-nav" class="site-nav" aria-label="Main">
         <ul>
@@ -62,24 +67,29 @@
       <div class="container">
         <h1>Calendar</h1>
         <p>Where to hear the Millar Piano Duo in concert.</p>
-        <nav class="page-jump" aria-label="On this page">
-          <ul>
-            <li><a class="text-link" href="#upcoming">Upcoming performances</a></li>
-            <li><a class="text-link" href="#past">Recent performances</a></li>
-          </ul>
-        </nav>
       </div>
     </div>
 
-    <!-- Upcoming performances -->
+    <section class="section section--snow" aria-label="Millar Piano Duo at the piano">
+      <div class="container">
+        <figure class="band-figure">
+          <img src="/images/press-at-the-piano-800.jpg"
+               srcset="/images/press-at-the-piano-480.jpg 480w, /images/press-at-the-piano-800.jpg 800w, /images/press-at-the-piano-large.jpg 1065w"
+               sizes="(min-width: 52rem) 22rem, 100vw"
+               width="800" height="1201" decoding="async"
+               alt="Gregory leaning on a grand piano with its lid raised while Lisa sits on the bench in front of it, in a hall with a patterned carpet. Both are smiling.">
+          <figcaption>Photo: <a href="https://www.okmontreal.com">oKmontreal</a></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Upcoming performances: add this section (and a page-jump link to #upcoming)
+         when there is at least one public date. Earliest date first.
+
     <section id="upcoming" class="section section--snow" aria-labelledby="upcoming-title">
       <div class="container split split--top">
         <div>
           <h2 id="upcoming-title">Upcoming performances</h2>
-
-          <!-- TO ADD AN UPCOMING EVENT: copy the <li> template below into a new <ol class="event-list">
-               placed here (earliest date first), and delete the notice paragraph.
-
           <ol class="event-list">
             <li>
               <article class="event" aria-labelledby="event-ID-title">
@@ -108,20 +118,18 @@
               </article>
             </li>
           </ol>
-          -->
-
-          <p class="notice">No public performances are scheduled right now. Please check back soon, or <a class="text-link" href="/en/contact.html">get in touch</a> about booking the duo.</p>
         </div>
         <figure class="band-figure">
-            <img src="/images/press-at-the-piano-800.jpg"
-                 srcset="/images/press-at-the-piano-480.jpg 480w, /images/press-at-the-piano-800.jpg 800w, /images/press-at-the-piano-large.jpg 1065w"
-                 sizes="(min-width: 52rem) 22rem, 100vw"
-                 width="800" height="1201" decoding="async"
-                 alt="Gregory leaning on a grand piano with its lid raised while Lisa sits on the bench in front of it, in a hall with a patterned carpet. Both are smiling.">
-            <figcaption>Photo: <a href="https://www.okmontreal.com">oKmontreal</a></figcaption>
-          </figure>
+          <img src="/images/press-at-the-piano-800.jpg"
+               srcset="/images/press-at-the-piano-480.jpg 480w, /images/press-at-the-piano-800.jpg 800w, /images/press-at-the-piano-large.jpg 1065w"
+               sizes="(min-width: 52rem) 22rem, 100vw"
+               width="800" height="1201" decoding="async"
+               alt="Gregory leaning on a grand piano with its lid raised while Lisa sits on the bench in front of it, in a hall with a patterned carpet. Both are smiling.">
+          <figcaption>Photo: <a href="https://www.okmontreal.com">oKmontreal</a></figcaption>
+        </figure>
       </div>
     </section>
+    -->
 
     <!-- Recent performances -->
     <section id="past" class="section section--frost" aria-labelledby="past-title">
@@ -336,10 +344,9 @@
 
   <footer class="site-footer section--deep on-dark">
     <div class="container site-footer__inner">
-      <div>
+      <div class="site-footer__brand">
         <p><strong>Millar Piano Duo</strong></p>
         <p>Toronto, Ontario, Canada</p>
-        <p><small>&copy; 2026 Millar Piano Duo</small></p>
       </div>
       <nav class="footer-nav" aria-label="Footer">
         <ul>
@@ -352,6 +359,10 @@
           <li><a href="/en/contact.html">Contact</a></li>
         </ul>
       </nav>
+      <div class="site-footer__credits">
+        <p><small>&copy; 2026 Millar Piano Duo</small></p>
+        <p><small>Site design by Lisa Raposa Millar</small></p>
+      </div>
     </div>
   </footer>
 </body>
