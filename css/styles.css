@@ -1194,11 +1194,14 @@ body.ink-wave-4 {
   }
 }
 
-/* Projects Carmen lead: copy, then watercolor, then CTA on small screens */
+/* Projects Carmen: intro and watercolour, then title page beside the
+   description and CTA; stacked in reading order on small screens */
 .carmen-lead {
   grid-template-areas:
     "text"
     "figure"
+    "about"
+    "page"
     "action";
 }
 
@@ -1208,6 +1211,18 @@ body.ink-wave-4 {
 
 .carmen-lead__figure {
   grid-area: figure;
+}
+
+.carmen-lead__page {
+  grid-area: page;
+}
+
+.carmen-lead__about {
+  grid-area: about;
+}
+
+.carmen-lead__about > :last-child {
+  margin-block-end: 0;
 }
 
 .carmen-lead__action {
@@ -1224,32 +1239,21 @@ body.ink-wave-4 {
 @media (min-width: 52rem) {
   .carmen-lead {
     grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto 1fr;
     grid-template-areas:
-      "text figure"
-      "action figure";
+      "text   figure"
+      "page   about"
+      "page   action";
+    row-gap: clamp(1.5rem, 3vw, 2.5rem);
     align-items: start;
   }
 
-  .carmen-lead__action {
-    align-self: start;
-  }
-}
-
-/* Second Carmen band: title page on the left, room for a future description on the right */
-.placeholder-copy {
-  margin: 0;
-  color: var(--fg-soft);
-  font-style: italic;
-  text-align: center;
-}
-
-@media (min-width: 52rem) {
-  .carmen-follow .feature-figure {
+  .carmen-lead__page {
     justify-self: start;
   }
 
-  .carmen-follow .feature-figure img,
-  .carmen-follow .feature-figure figcaption {
+  .carmen-lead__page img,
+  .carmen-lead__page figcaption {
     margin-inline: 0;
   }
 }
