@@ -15,6 +15,7 @@ alwaysApply: false
 
 ## Event card rows
 Use these rows, in this order, and include only the ones that apply:
-Repertoire, Time, Venue (plus other rows such as Piano or Presented by), Other, Watch, More information.
+Repertoire, Time, Venue, Accessibility, (other rows such as Piano or Presented by), Other, Watch, More information.
+- Upcoming performances always include an "Accessibility" row (« Accessibilité ») with the venue's accessibility information, placed right after "Venue". Do not guess: if the information isn't known yet, ask for it.
 - Do not add a "Performers" row; the duo always performs.
 - "Other" lists other people on a shared program, introduced with "Also on the program:" (« Au programme également : »). Never imply that the duo played with them.
